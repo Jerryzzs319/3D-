@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D粒子系统 - 手势交互</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <!-- UI控制面板 -->
+    <div class="control-panel">
+        <div class="panel-header">
+            <h2>控制面板</h2>
+            <button id="toggle-panel" class="toggle-btn">−</button>
+        </div>
+        
+        <div class="panel-content">
+            <!-- 模型选择 -->
+            <div class="control-group">
+                <label>粒子模型</label>
+                <div class="model-selector">
+                    <button class="model-btn active" data-model="heart">❤️ 爱心</button>
+                    <button class="model-btn" data-model="flower">🌸 花朵</button>
+                    <button class="model-btn" data-model="saturn">🪐 土星</button>
+                    <button class="model-btn" data-model="buddha">🙏 佛像</button>
+                    <button class="model-btn" data-model="firework">🎆 烟花</button>
+                </div>
+            </div>
+            
+            <!-- 颜色选择器 -->
+            <div class="control-group">
+                <label>粒子颜色</label>
+                <input type="color" id="color-picker" value="#ff6b9d">
+            </div>
+            
+            <!-- 粒子数量 -->
+            <div class="control-group">
+                <label>粒子数量: <span id="particle-count">2000</span></label>
+                <input type="range" id="particle-slider" min="500" max="5000" value="2000" step="100">
+            </div>
+            
+            <!-- 手势灵敏度 -->
+            <div class="control-group">
+                <label>手势灵敏度: <span id="sensitivity-value">1.0</span></label>
+                <input type="range" id="sensitivity-slider" min="0.5" max="2.0" value="1.0" step="0.1">
+            </div>
+            
+            <!-- 全屏按钮 -->
+            <div class="control-group">
+                <button id="fullscreen-btn" class="fullscreen-btn">全屏显示</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 状态提示 -->
+    <div id="status" class="status-message">
+        <div class="status-content">
+            <p>正在初始化摄像头...</p>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+    
+    <!-- 摄像头视频（隐藏） -->
+    <video id="video" autoplay playsinline style="display: none;"></video>
+    
+    <!-- 脚本 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469404/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1640029074/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="main.js"></script>
+</body>
+</html>
